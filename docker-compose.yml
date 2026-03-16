@@ -1,0 +1,43 @@
+﻿version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: restaurante_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: restaurante
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d restaurante"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: restaurante_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      API_PORT: 4000
+      FRONTEND_ORIGIN: http://localhost:5173
+      JWT_SECRET: change-this-super-secret
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: change-this-password
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/restaurante
+      PG_SSL: "false"
+    ports:
+      - "4000:4000"
+
+volumes:
+  postgres_data:

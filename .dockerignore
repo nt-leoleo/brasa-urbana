@@ -1,0 +1,9 @@
+﻿node_modules
+dist
+react_tmp
+.git
+.gitignore
+npm-debug.log
+.vscode
+.idea
+*.local

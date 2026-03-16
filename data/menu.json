@@ -1,0 +1,20 @@
+﻿[
+  {
+    "id": "ribeye",
+    "name": "Ribeye ahumado",
+    "description": "Coccion lenta, mantequilla de hierbas y vegetales al carbon.",
+    "price": "$28"
+  },
+  {
+    "id": "risotto",
+    "name": "Risotto de hongos",
+    "description": "Arroz cremoso, setas tostadas y parmesano curado.",
+    "price": "$22"
+  },
+  {
+    "id": "pulpo",
+    "name": "Pulpo a la brasa",
+    "description": "Textura crujiente, pure rustico y aceite de chile ahumado.",
+    "price": "$26"
+  }
+]
